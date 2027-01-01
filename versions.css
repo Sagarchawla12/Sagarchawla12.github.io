@@ -35,3 +35,36 @@
   .header-inner nav a { font-size: 10px; }
   .portfolio-switch { font-size: 11px; gap: 5px; }
 }
+
+/* Course titles and individual project links, including courses with multiple projects. */
+.graduate-coursework li { padding-block: 9px; }
+.graduate-coursework li a {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-height: 28px;
+  padding-block: 5px;
+  color: #105880;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #528aa8;
+}
+.graduate-coursework li a::before {
+  content: "";
+  flex: 0 0 8px;
+  height: 8px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  background: linear-gradient(135deg, transparent 41%, currentColor 42% 58%, transparent 59%);
+}
+.graduate-coursework li a:is(:hover,:focus-visible) {
+  color: #073756;
+  text-decoration-color: currentColor;
+}
+@media (max-width: 560px), (min-width: 761px) and (max-width: 1080px) {
+  .graduate-coursework li { grid-template-columns: 1fr; gap: 2px; }
+  .graduate-coursework li a { min-height: 34px; padding-block: 7px; }
+}
