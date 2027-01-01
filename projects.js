@@ -1,19 +1,66 @@
 const projects = [
   {
-    id: "fuselage", category: "structures", course: "AER6611 · Polytechnique Montréal", format: "Team case study",
-    title: "Pressurized fuselage structures", summary: "A finite-element comparison of circular and elliptical pressure shells.",
-    tags: ["GFEM", "HyperMesh", "OptiStruct"],
-    image: "fuselage-ellipse.webp", alt: "Finite-element displacement contour on a meshed elliptical fuselage segment",
-    question: "How does changing a fuselage from circular to elliptical affect load distribution under cabin pressure?",
-    method: "Our team built global finite-element models at three cross-section ratios (b/a = 1.00, 0.75 and 0.50). We tested skin and stringers, then added frames, then a floor. We checked the cylindrical reference against thin-shell theory and compared axial and hoop end loads in the central bays.",
-    result: "The circular reference carried pressure with nearly uniform membrane loads. More elliptical sections showed stronger ovalisation and larger variations in end loads. Ring frames reduced this effect, and the floor helped redistribute load in the lower shell.",
-    metrics: [["9", "Geometry and build-up combinations"], ["−1,644 → −665 lbf", "Peak axial compression at b/a = 0.50 when frames were added"]],
-    detail: "The team ran nonlinear static analyses in OptiStruct and compared hoop end loads around Frame 4 and axial end loads in the central bays. In the b/a = 0.75 model, the floor beam changed the lower-shell load path while the ring frames supplied most of the resistance to ovalisation.",
-    visual: "Choose a ratio to compare finite-element contour figures from the presentation.",
-    figures: [
-      { label: "b/a = 1.00", file: "fuselage-cylinder.webp", alt: "Displacement contour from the circular fuselage model" },
-      { label: "b/a = 0.75", file: "fuselage-ellipse.webp", alt: "Displacement contour from the elliptical fuselage models" },
-      { label: "b/a = 0.50", file: "fuselage-flat.webp", alt: "Displacement contour from the flatter elliptical fuselage models" }
+    "id": "bldg6571",
+    "category": "management",
+    "course": "BLDG 6571 · Project Management",
+    "format": "Team coursework",
+    "title": "Construction project management for affordable housing",
+    "summary": "A delivery strategy, cost estimate, critical-path schedule and cash-flow forecast for a 110-unit residential building in Edmonton.",
+    "tags": [
+      "Construction management",
+      "RSMeans",
+      "Critical path",
+      "Cash-flow forecasting"
+    ],
+    "image": "bldg6571-cost-estimate.webp",
+    "alt": "Cost breakdown for the proposed CA$18.08 million guaranteed maximum price",
+    "question": "How could the project team plan Building 2 of the Infinity residential development after delays on Building 1?",
+    "method": "Our team used the drawings and scope to define trade packages and an 11-branch work breakdown structure. We used quantity takeoffs and RSMeans rates to estimate cost and productivity, calculated activity durations and float, and linked the resulting schedule to monthly spending and receipts.",
+    "result": "We recommended construction management with a cost-plus fixed fee and a guaranteed maximum price (GMP). The modeled schedule was 307 working days, with roofing, interior fit-out and closeout among the activities on the critical path. The cash-flow forecast identified an early working-capital need of approximately CA$2.17 million under the assumed payment terms.",
+    "metrics": [
+      [
+        "110 units",
+        "Six-storey residential building"
+      ],
+      [
+        "CA$18.08M",
+        "Proposed GMP, including contingency and excluding GST"
+      ],
+      [
+        "307 workdays",
+        "Baseline schedule, December 2026 to March 2028"
+      ],
+      [
+        "CA$2.17M",
+        "Peak modeled cash shortfall"
+      ]
+    ],
+    "detail": "The estimate covered architectural interiors and exteriors, site preparation and landscaping. The baseline assumed that structural, foundation and major mechanical, electrical and plumbing work had already been completed. The cash-flow model applied a one-month payment lag and 10% retainage up to the threshold specified in the report.",
+    "stages": [
+      [
+        "Delivery and procurement",
+        "Compared delivery methods, recommended a contract structure and outlined the bid documents and trade packages."
+      ],
+      [
+        "Scope and cost estimating",
+        "Organized the work by trade, took off quantities from the drawings and built a CA$17.22 million bid before the 5% contingency."
+      ],
+      [
+        "Schedule and construction sequencing",
+        "Linked 32 activities, calculated float and identified critical work from mobilization and roofing through fit-out, inspection and handover."
+      ],
+      [
+        "Cash flow and risk",
+        "Forecast monthly payments and expenses and identified early financing exposure, material lead times, winter conditions and trade coordination as planning priorities."
+      ]
+    ],
+    "visual": "The cost breakdown shows how the team built the proposed GMP from direct work, indirect costs, the construction manager’s fee and contingency.",
+    "figures": [
+      {
+        "label": "Cost estimate",
+        "file": "bldg6571-cost-estimate.webp",
+        "alt": "Direct costs of CA$12.14 million, indirect costs of CA$2.21 million, construction manager fee of CA$2.87 million and contingency of CA$0.86 million, for a proposed guaranteed maximum price of CA$18.08 million excluding GST."
+      }
     ]
   },
   {
@@ -88,6 +135,23 @@ const projects = [
     ]
   },
   {
+    id: "fuselage", category: "structures", course: "AER6611 · Polytechnique Montréal", format: "Team case study",
+    title: "Pressurized fuselage structures", summary: "A finite-element comparison of circular and elliptical pressure shells.",
+    tags: ["GFEM", "HyperMesh", "OptiStruct"],
+    image: "fuselage-ellipse.webp", alt: "Finite-element displacement contour on a meshed elliptical fuselage segment",
+    question: "How does changing a fuselage from circular to elliptical affect load distribution under cabin pressure?",
+    method: "Our team built global finite-element models at three cross-section ratios (b/a = 1.00, 0.75 and 0.50). We tested skin and stringers, then added frames, then a floor. We checked the cylindrical reference against thin-shell theory and compared axial and hoop end loads in the central bays.",
+    result: "The circular reference carried pressure with nearly uniform membrane loads. More elliptical sections showed stronger ovalisation and larger variations in end loads. Ring frames reduced this effect, and the floor helped redistribute load in the lower shell.",
+    metrics: [["9", "Geometry and build-up combinations"], ["−1,644 → −665 lbf", "Peak axial compression at b/a = 0.50 when frames were added"]],
+    detail: "The team ran nonlinear static analyses in OptiStruct and compared hoop end loads around Frame 4 and axial end loads in the central bays. In the b/a = 0.75 model, the floor beam changed the lower-shell load path while the ring frames supplied most of the resistance to ovalisation.",
+    visual: "Choose a ratio to compare finite-element contour figures from the presentation.",
+    figures: [
+      { label: "b/a = 1.00", file: "fuselage-cylinder.webp", alt: "Displacement contour from the circular fuselage model" },
+      { label: "b/a = 0.75", file: "fuselage-ellipse.webp", alt: "Displacement contour from the elliptical fuselage models" },
+      { label: "b/a = 0.50", file: "fuselage-flat.webp", alt: "Displacement contour from the flatter elliptical fuselage models" }
+    ]
+  },
+  {
     id: "lpu-training", category: "flight", course: "BTech Final Report · Lovely Professional University",
     title: "Prediction of Store Separation Trajectory and its Visualization",
     summary: "Undergraduate research at ADE–DRDO on computational modelling and comparison with experimental data.",
@@ -140,70 +204,6 @@ const projects = [
     detail: "The literature review considered tensile response and fatigue life together. Fibre orientation determines which load directions benefit most from the reinforcement, while the matrix and service conditions also affect how the composite performs over time.",
     method: "We reviewed carbon-fibre reinforcement across polymer and thermoplastic systems, considering tensile response, fatigue behaviour and how these properties influence applications in aerospace and other industries.",
     result: "The study connected the strength and stiffness benefits of lightweight reinforcement to design decisions about material system, fibre placement and the type of loading a part will see."
-  },
-  {
-    "id": "bldg6571",
-    "category": "systems",
-    "course": "BLDG 6571 · Project Management",
-    "format": "Team coursework",
-    "title": "Construction project management for affordable housing",
-    "summary": "A delivery strategy, cost estimate, critical-path schedule and cash-flow forecast for a 110-unit residential building in Edmonton.",
-    "tags": [
-      "Construction management",
-      "RSMeans",
-      "Critical path",
-      "Cash-flow forecasting"
-    ],
-    "image": "bldg6571-cost-estimate.webp",
-    "alt": "Cost breakdown for the proposed CA$18.08 million guaranteed maximum price",
-    "question": "How could the project team plan Building 2 of the Infinity residential development after delays on Building 1?",
-    "method": "Our team used the drawings and scope to define trade packages and an 11-branch work breakdown structure. We used quantity takeoffs and RSMeans rates to estimate cost and productivity, calculated activity durations and float, and linked the resulting schedule to monthly spending and receipts.",
-    "result": "We recommended construction management with a cost-plus fixed fee and a guaranteed maximum price (GMP). The modeled schedule was 307 working days, with roofing, interior fit-out and closeout among the activities on the critical path. The cash-flow forecast identified an early working-capital need of approximately CA$2.17 million under the assumed payment terms.",
-    "metrics": [
-      [
-        "110 units",
-        "Six-storey residential building"
-      ],
-      [
-        "CA$18.08M",
-        "Proposed GMP, including contingency and excluding GST"
-      ],
-      [
-        "307 workdays",
-        "Baseline schedule, December 2026 to March 2028"
-      ],
-      [
-        "CA$2.17M",
-        "Peak modeled cash shortfall"
-      ]
-    ],
-    "detail": "The estimate covered architectural interiors and exteriors, site preparation and landscaping. The baseline assumed that structural, foundation and major mechanical, electrical and plumbing work had already been completed. The cash-flow model applied a one-month payment lag and 10% retainage up to the threshold specified in the report.",
-    "stages": [
-      [
-        "Delivery and procurement",
-        "Compared delivery methods, recommended a contract structure and outlined the bid documents and trade packages."
-      ],
-      [
-        "Scope and cost estimating",
-        "Organized the work by trade, took off quantities from the drawings and built a CA$17.22 million bid before the 5% contingency."
-      ],
-      [
-        "Schedule and construction sequencing",
-        "Linked 32 activities, calculated float and identified critical work from mobilization and roofing through fit-out, inspection and handover."
-      ],
-      [
-        "Cash flow and risk",
-        "Forecast monthly payments and expenses and identified early financing exposure, material lead times, winter conditions and trade coordination as planning priorities."
-      ]
-    ],
-    "visual": "The cost breakdown shows how the team built the proposed GMP from direct work, indirect costs, the construction manager’s fee and contingency.",
-    "figures": [
-      {
-        "label": "Cost estimate",
-        "file": "bldg6571-cost-estimate.webp",
-        "alt": "Direct costs of CA$12.14 million, indirect costs of CA$2.21 million, construction manager fee of CA$2.87 million and contingency of CA$0.86 million, for a proposed guaranteed maximum price of CA$18.08 million excluding GST."
-      }
-    ]
   },
   {
     id: "lca", category: "systems", course: "MECH 560 · McGill University", format: "Team project",

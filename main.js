@@ -554,6 +554,20 @@ document.addEventListener("click", event => {
   if (project) openCase(project, trigger);
 });
 
+function openLinkedCase() {
+  const trigger = cards.find(card => card.dataset.project && location.hash === "#" + card.dataset.project);
+  if (!trigger) {
+    if (dialog.open) dialog.close();
+    return;
+  }
+  if (trigger.hidden) filters.find(button => button.dataset.filter === "all").click();
+  trigger.scrollIntoView({ block: "center", behavior: "instant" });
+  trigger.click();
+}
+
+window.addEventListener("hashchange", openLinkedCase);
+openLinkedCase();
+
 dialog.addEventListener("pointerdown", event => {
   if (event.target !== dialog) return;
   const { left, right, top, bottom } = dialog.getBoundingClientRect();
@@ -565,6 +579,9 @@ dialog.addEventListener("close", () => {
   stopPlayback = undefined;
   missionObserver?.disconnect();
   missionObserver = undefined;
+  if (openTrigger && location.hash === "#" + openTrigger.dataset.project) {
+    history.replaceState(null, "", "#work");
+  }
   openTrigger?.focus({ preventScroll: true });
 });
 
