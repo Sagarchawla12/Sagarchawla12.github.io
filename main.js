@@ -554,7 +554,23 @@ document.addEventListener("click", event => {
   if (project) openCase(project, trigger);
 });
 
+
+// Course links also work as shared project URLs. Open in place on ordinary clicks.
+const coursework = document.querySelector("#graduate-coursework");
+coursework.addEventListener("click", event => {
+  const link = event.target.closest("a[href^='#']");
+  if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const project = projects.find(item => "#" + item.id === link.hash);
+  if (!project) return;
+  event.preventDefault();
+  openCase(project, link);
+});
+
 function openLinkedCase() {
+  if (location.hash === "#graduate-coursework") {
+    coursework.open = true;
+    coursework.scrollIntoView({block: "start", behavior: "instant"});
+  }
   const trigger = cards.find(card => card.dataset.project && location.hash === "#" + card.dataset.project);
   if (!trigger) {
     if (dialog.open) dialog.close();
