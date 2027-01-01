@@ -7,9 +7,11 @@
   <meta name="description" content="Sagar Chawla's aerospace engineering portfolio, featuring aircraft structures, flight performance, orbital dynamics and optical engineering.">
   <title>Sagar Chawla — Aerospace Engineering Portfolio</title>
   <link rel="icon" href="./assets/mark.png" type="image/png">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=flight1">
+  <link rel="stylesheet" href="./flight.css?v=1">
   <script src="./projects.js?v=6f6b5b3-projects" defer></script>
-  <script src="./main.js?v=6f6b5b3-projects" defer></script>
+  <script src="./main.js?v=flight1" defer></script>
+  <script src="./flight.js?v=1" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -19,49 +21,47 @@
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#research">Research</a>
+        <a href="#wind-tunnel">Wind tunnel</a>
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
-        <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+        <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">→</span></a>
       </nav>
     </div>
-    <div class="reading-progress" aria-hidden="true"></div>
+    <div class="reading-progress" aria-hidden="true"><span class="progress-jet"></span></div>
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero" aria-labelledby="pilot-name">
+      <div class="hero-scene" aria-hidden="true">
+        <img src="./assets/flight-at-blue-hour.webp" width="1672" height="941" fetchpriority="high" alt="">
+        <i class="nav-light"></i><i class="wing-light"></i>
+      </div>
       <div class="shell hero-inner">
         <div class="intro">
           <div class="eyebrow"><span class="signal"></span> MONTRÉAL, QC <span class="dot">/</span> MCGILL UNIVERSITY</div>
-          <h1>Sagar<br><em>Chawla<span>.</span></em></h1>
+          <h1 id="pilot-name">Sagar<br>Chawla<span>.</span></h1>
           <p class="hero-role">Aerospace Engineer</p>
-          <p class="hero-description">At IISc Bengaluru, I performed mesh generation and computational fluid dynamics (CFD) analysis for a defence research project on aerodynamic technologies for unmanned aerial vehicles (UAVs). At ADE&ndash;DRDO, I validated CFD models against experimental data and co-authored a paper for the AeSI CFD Symposium. Building on that foundation in CFD and aerodynamics, my graduate work at McGill now focuses on aircraft structures and materials, with an emphasis on the mechanics of composite materials.</p>
+          <p class="hero-description">I work on aircraft structures, composite materials and computational aerodynamics.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
-            <a class="hero-research" href="#research">Published research <span aria-hidden="true">↗</span></a>
+            <button type="button" class="button primary" id="fly" aria-haspopup="dialog"><i class="play-symbol" aria-hidden="true"></i>Start flight</button>
+            <a class="hero-research" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure class="model" aria-labelledby="model-title">
-          <div class="model-top"><span id="model-title">FUSELAGE WIND TUNNEL</span><button type="button" id="airflow-toggle">Pause airflow</button></div>
-          <canvas id="airflow" aria-hidden="true"></canvas>
-          <canvas id="mesh" role="img" aria-label="Illustrative three-dimensional wireframe of a fuselage. Use the controls below to change its cross-section or rotate it."></canvas>
-          <div class="diagram-label"><span>SECTION A–A</span><span id="ratio-label">b/a = 1.00</span></div>
-          <span class="diagram-caption">Illustrative airflow</span>
-          <div class="view-controls">
-            <div class="shape-buttons" role="group" aria-label="Cross-section ratio">
-              <button type="button" data-shape="1" aria-pressed="true" title="Circular cross-section">1.00</button>
-              <button type="button" data-shape=".75" aria-pressed="false" title="Elliptical cross-section with b/a of 0.75">0.75</button>
-              <button type="button" data-shape=".5" aria-pressed="false" title="Elliptical cross-section with b/a of 0.50">0.50</button>
-            </div>
-            <div class="turn-buttons" role="group" aria-label="Rotate model">
-              <button type="button" id="model-spin" aria-pressed="false">Auto-rotate</button>
-              <button type="button" data-turn="-1" aria-label="Rotate left" title="Rotate left">↶</button>
-              <button type="button" data-turn="1" aria-label="Rotate right" title="Rotate right">↷</button>
-            </div>
-          </div>
-          <figcaption><span>Drag to rotate</span><button type="button" class="model-link" data-project="fuselage">Read the case study <span aria-hidden="true">↗</span></button></figcaption>
-        </figure>
       </div>
-      <div class="shell deck-destinations" aria-label="Portfolio shortcuts"><a href="#work">Mission log <span aria-hidden="true">&darr;</span></a><a href="#research">Published research <span aria-hidden="true">&darr;</span></a><a href="#experience">Flight record <span aria-hidden="true">&darr;</span></a><a href="#education">Education <span aria-hidden="true">&darr;</span></a><button type="button" id="colour-motion" hidden>Pause colours</button></div>
+      <div class="shell route-strip">
+        <div class="route-title">
+          <span>FLIGHT PROFILE</span>
+          <button type="button" id="colour-motion" hidden>Pause motion</button>
+        </div>
+        <div class="route-preview" role="group" aria-label="Start the flight at a specific phase">
+          <canvas id="route-graph" aria-hidden="true"></canvas>
+          <button type="button" data-launch="0">Takeoff</button>
+          <button type="button" data-launch="1">Climb</button>
+          <button type="button" data-launch="2">Cruise</button>
+          <button type="button" data-launch="3">Descent</button>
+          <button type="button" data-launch="4">Landing</button>
+        </div>
+      </div>
     </section>
 
     <section id="work" class="work shell" tabindex="-1">
@@ -133,7 +133,7 @@
               <li><h4>Experimental comparison</h4><p>The report compared computational predictions with benchmark experimental data to assess how well the simulations represented the observed motion.</p></li>
               <li><h4>Conference publication</h4><p>I co-authored the related AeSI CFD Symposium paper on Mosaic meshing and experimental validation in 2022.</p></li>
             </ol>
-            <a class="lpu-patents" href="#patent-publications">View patent application publications <span aria-hidden="true">↗</span></a>
+            <a class="lpu-patents" href="#patent-publications">View patent application publications <span aria-hidden="true">→</span></a>
           </div>
           <section class="lpu-gallery" aria-labelledby="lpu-gallery-title">
             <div class="lpu-gallery-heading">
@@ -239,11 +239,44 @@
       </section>
     </section>
 
+    <section id="wind-tunnel" class="flight-lab">
+      <div class="shell lab-inner">
+        <div class="lab-intro">
+          <div class="section-label">AERODYNAMICS &amp; STRUCTURES</div>
+          <h2>Wind tunnel<span>.</span></h2>
+          <p>At IISc Bengaluru, I generated meshes and ran CFD analyses for a defence project on aerodynamic technologies for unmanned aerial vehicles. At ADE–DRDO, I validated CFD models against experimental data and co-authored a paper for the AeSI CFD Symposium.</p>
+          <p>My current focus is aircraft structures and the mechanics of composite materials. Explore the three fuselage cross-sections from my structural analysis project.</p>
+          <a class="hero-research" href="#research">Published research <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="model" aria-labelledby="model-title">
+          <div class="model-top"><span id="model-title">FUSELAGE WIND TUNNEL</span><button type="button" id="airflow-toggle">Pause airflow</button></div>
+          <canvas id="airflow" aria-hidden="true"></canvas>
+          <canvas id="mesh" role="img" aria-label="Illustrative three-dimensional wireframe of a fuselage. Use the controls below to change its cross-section or rotate it."></canvas>
+          <div class="diagram-label"><span>SECTION A–A</span><span id="ratio-label">b/a = 1.00</span></div>
+          <span class="diagram-caption">Illustrative airflow</span>
+          <div class="view-controls">
+            <div class="shape-buttons" role="group" aria-label="Cross-section ratio">
+              <button type="button" data-shape="1" aria-pressed="true" title="Circular cross-section">1.00</button>
+              <button type="button" data-shape=".75" aria-pressed="false" title="Elliptical cross-section with b/a of 0.75">0.75</button>
+              <button type="button" data-shape=".5" aria-pressed="false" title="Elliptical cross-section with b/a of 0.50">0.50</button>
+            </div>
+            <div class="turn-buttons" role="group" aria-label="Rotate model">
+              <button type="button" id="model-spin" aria-pressed="false">Auto-rotate</button>
+              <button type="button" data-turn="-1" aria-label="Rotate left" title="Rotate left">↶</button>
+              <button type="button" data-turn="1" aria-label="Rotate right" title="Rotate right">↷</button>
+            </div>
+          </div>
+          <figcaption><span>Drag to rotate</span><button type="button" class="model-link" data-project="fuselage">Read the case study <span aria-hidden="true">→</span></button></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section id="experience" class="experience">
       <div class="shell experience-inner">
         <div class="experience-intro">
           <div class="section-label"><span>02</span> / FLIGHT RECORD</div>
           <h2>Experience<span>.</span></h2>
+          <img class="hangar" src="./assets/assembly-hangar.webp" width="1550" height="794" alt="Passenger aircraft in an assembly hangar" loading="lazy">
           <div class="toolkit"><h3>ENGINEERING TOOLKIT</h3><ul><li>MATLAB</li><li>ANSYS Fluent</li><li>ICEM CFD</li><li>HiFUN</li><li>HPC</li><li>GFEM</li><li>OpenVSP</li><li>XFLR5</li></ul></div>
         </div>
         <div class="timeline">
@@ -306,12 +339,39 @@
         <p>I&rsquo;m open to aerospace engineering roles in aircraft structures, composite materials, and computational aerodynamics. If you&rsquo;re hiring, I&rsquo;d be glad to hear from you.</p>
       </div>
       <div class="contact-links">
-        <a class="button primary" href="mailto:sagarchawla1999@gmail.com">sagarchawla1999@gmail.com <span aria-hidden="true">↗</span></a>
-        <a class="button secondary" href="https://www.linkedin.com/in/sagarchawla99" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="mailto:sagarchawla1999@gmail.com">sagarchawla1999@gmail.com <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="https://www.linkedin.com/in/sagarchawla99" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
   <footer><div class="shell footer-inner"><span>© Sagar Chawla</span><a href="#top">Back to top ↑</a></div></footer>
+
+  <dialog id="flight-deck" aria-labelledby="flight-title">
+    <canvas id="windscreen" aria-label="Animated cockpit view from runway departure to touchdown."></canvas>
+    <div class="flight-top">
+      <div><span class="deck-caption">VIRTUAL FLIGHT</span><h2 id="flight-title">Takeoff</h2></div>
+      <form method="dialog"><button type="submit" class="close" aria-label="Close flight" autofocus>×</button></form>
+    </div>
+    <div class="deck-controls">
+      <div class="deck-readout">
+        <span>ALT <b id="alt">0</b> FT</span>
+        <a id="waypoint" href="#work">Selected work →</a>
+        <span>SPD <b id="speed">0</b> KT</span>
+      </div>
+      <div class="flight-playback">
+        <button type="button" id="flight-play">Pause</button>
+        <input type="range" min="0" max="40" step="0.05" value="0" id="scrubber" aria-label="Flight time">
+        <output for="scrubber" id="clock">0:00</output>
+      </div>
+      <div class="phase-picker" role="group" aria-label="Flight phase">
+        <button type="button" data-jump="0">Takeoff</button>
+        <button type="button" data-jump="1">Climb</button>
+        <button type="button" data-jump="2">Cruise</button>
+        <button type="button" data-jump="3">Descent</button>
+        <button type="button" data-jump="4">Landing</button>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="case-study" aria-labelledby="case-title">
     <div class="case-top"><span class="eyebrow">PROJECT CASE STUDY</span><form method="dialog"><button class="close" type="submit" aria-label="Close case study" autofocus>×</button></form></div>

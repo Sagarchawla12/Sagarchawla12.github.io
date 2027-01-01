@@ -1,0 +1,243 @@
+/* Flight deck and navigation */
+:root {
+  --deep: #051322;
+  --ink: #0b2439;
+  --mint: #a3ecff;
+  --green: #106080;
+  --sub: #40596d;
+  --amber: #ffc188;
+}
+.header { background: #061526f5; border-color: #9dc9eb26; }
+.header-inner { height: 70px; }
+.mark { background: #102c46; border: 1px solid #76b8df77; color: #c7efff; }
+.brand small { color: #9cb8ce; }
+nav { gap: clamp(15px, 2.5vw, 36px); color: #dce9f4; }
+.nav-contact { border-color: #b4dff55c; }
+.reading-progress {
+  transform: none;
+  height: 2px;
+  background: linear-gradient(90deg, #57aed3, #c8f6ff) left / calc(100% * var(--progress,0)) 100% no-repeat;
+}
+.progress-jet {
+  position: absolute;
+  left: clamp(0px, calc(100% * var(--progress,0) - 11px), 100% - 22px);
+  top: -9px;
+  width: 22px;
+  height: 20px;
+  background: #c0f5ff;
+  clip-path: polygon(0 16%, 10% 16%, 21% 42%, 44% 42%, 28% 0, 39% 0, 67% 40%, 90% 42%, 100% 50%, 90% 58%, 67% 60%, 39% 100%, 28% 100%, 44% 58%, 21% 58%, 10% 84%, 0 84%, 5% 50%);
+}
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #041426;
+  min-height: min(950px, calc(100svh - 70px));
+}
+.hero::before, .hero::after { display: none; }
+.hero-scene {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  aspect-ratio: 1672 / 941;
+  top: 45%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 14%, #000 75%, transparent);
+}
+.hero-scene img { display: block; width: 100%; height: 100%; }
+.hero-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#041423ae,transparent 61%), linear-gradient(0deg,#041426a8,transparent 43%);
+}
+.nav-light, .wing-light {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  left: 98.6%;
+  top: 60.4%;
+  box-shadow: 0 0 4px 2px #65ffdc, 0 0 16px 5px #46eacb9c;
+}
+.wing-light { left: 42%; top: 47.4%; box-shadow: 0 0 5px 2px #ff806c, 0 0 15px 6px #ff3417b3; }
+.hero-inner {
+  display: flex;
+  padding-block: clamp(48px,6vh,86px) 40px;
+  min-height: unset;
+  flex: 1;
+}
+.hero .intro { text-shadow: 0 1px 16px #031426b3; }
+.hero .eyebrow { color: #bdd8e9; letter-spacing: .13em; }
+.hero .signal { background: #8ee8ff; box-shadow: 0 0 10px #65dfff; }
+.hero .intro h1 { font-size: clamp(74px,8.7vw,142px); letter-spacing: -.07em; line-height: .89; margin: 26px 0 21px; }
+.hero h1 span,.contact h2 span, .flight-lab h2 span { color: var(--amber); }
+.hero-role { font-size: clamp(22px,2.1vw,32px); color: #bceafa; letter-spacing: -.025em; }
+.hero-description { color: #d4e1ed; max-width: 39ch; font-size: clamp(16px,1.2vw,19px); line-height: 1.55; }
+.hero-actions { gap: 26px; }
+.hero .primary,.contact .primary { color: #152439; background: var(--amber); border: 0; box-shadow: none; }
+.hero .primary { gap: 12px; padding: 12px 24px; font-size: 15px; }
+.hero .primary:hover, .contact .primary:hover { background: #ffdbaf; }
+.play-symbol { display: inline-block; border-left: 10px solid currentColor; border-block: 6px solid transparent; }
+.hero-research { color: #e3f4ff; font-size: 15px; }
+.route-strip {
+  border-top: 1px solid #a3c8e44a;
+  padding: 19px 0 26px;
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  align-items: center;
+}
+.route-title { display: grid; justify-items: start; gap: 7px; color: #a9cedf; font: 11px var(--mono); letter-spacing: .14em; }
+#colour-motion { color: #ccdeed; font: 12px var(--sans); padding: 3px 0; min-height: 28px; background: none; border: 0; }
+#colour-motion::before { content: ""; display: inline-block; width: 7px; height: 10px; border-inline: 2px solid currentColor; margin-right: 8px; }
+body[data-colour-paused] #colour-motion::before { width: 0; border: 5px solid transparent; border-left: 8px solid currentColor; margin-right: 2px; }
+#colour-motion:hover { color: #fff; }
+.route-preview, .phase-picker { display: grid; grid-template-columns: repeat(5, 1fr); }
+.route-preview canvas { grid-column: 1/-1; width: 100%; height: 59px; pointer-events: none; }
+.route-preview button, .phase-picker button {
+  background: transparent;
+  border: none;
+  color: #c0d8ea;
+  padding: 7px 0;
+  font: 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.route-preview button:hover, .phase-picker button:hover, .phase-picker [aria-pressed="true"] { color: var(--amber); }
+@media (prefers-reduced-motion:no-preference) {
+  .nav-light, .wing-light { animation: strobe 2.4s infinite; }
+  @keyframes strobe { 0%,7%,12%,100% { opacity: .23 } 2%,9% { opacity: 1 } }
+  body[data-colour-paused] .hero-scene i { animation-play-state: paused; }
+}
+
+/* Portfolio sections */
+body { background: linear-gradient(155deg,#d4e5f3 0%,#eef4f9 31%,#d1e4ef 66%,#b9d4e6 100%); }
+.work .section-head, .research, .case-top {
+  background: radial-gradient(ellipse at 95% 5%, #174969, #0a2138 78%);
+  border-color: #345976;
+}
+.work .section-head { border-radius: 10px; padding-block: 0; }
+.work .section-head h2 { font-size: clamp(40px,5vw,77px); letter-spacing: -.055em; }
+.work .section-head h2 span { color: var(--amber); }
+.filters button { color: #203f57; border-color: #89a7bd; }
+.filters button:hover { background: #fff9; }
+.filters button[aria-pressed=true],.figure-controls button[aria-pressed=true] { background: #0d304b; border-color: #0d304b; color: white; }
+.project-grid .project-card { background: #f9fcff; border-color: #b4c9da; border-radius: 12px; }
+.card-fact strong, .card-fact, .card-link, .timeline-date, .experience-link, .graduate-coursework a { color: #145874; }
+.card-media[data-art="bldg6571"] img { background: #12232b; }
+.card-media[data-art="composite-design"] img { background: #102128; }
+.research :is(.publication-link,.card-meta,summary) { color: var(--mint); }
+.research :is(.publication p,.patent-records p,.patent-records dd) { color: #c2d7e5; }
+.research .publication .card-meta { color: var(--mint); }
+.flight-lab { background: radial-gradient(ellipse at 75% 43%,#174365,#061527 74%); color: #f6fcff; }
+.lab-inner { display: grid; align-items: center; grid-template-columns: .87fr 1.13fr; gap: clamp(30px,5vw,95px); padding-block: clamp(62px,7vw,120px); }
+.lab-intro .section-label { color: #aeddef; }
+.lab-intro h2,.experience h2,.education h2 { font-size: clamp(42px,5.2vw,82px); letter-spacing: -.06em; }
+.lab-intro p { color: #ccdeea; max-width: 50ch; margin: 18px 0; }
+.lab-intro a { color: var(--mint); }
+.model { border-color: #97c6e57a; border-radius: 12px; box-shadow: 0 18px 58px #04172c80; }
+.experience,.education { background: linear-gradient(125deg,#f0f6fb,#c6dfed); border-color: #b6cede; }
+.education { background: linear-gradient(160deg,#dcecf7,#e7ecf7); }
+.hangar { display: block; margin-top: 30px; border-radius: 10px; width: 100%; height: auto; }
+.timeline article { background: #fafdffdb; }
+.graduate-coursework a { text-decoration: underline; text-underline-offset: 3px; }
+.contact::before {
+  background: linear-gradient(90deg,#051526ed,#061a3069 85%), url('./assets/earth-at-orbit.webp') center 46% / cover;
+  animation: none;
+}
+.contact .secondary { background: #05172bc9; }
+.contact-links { flex-direction: column; }
+.contact-links .button { justify-content: space-between; }
+.contact h2 { letter-spacing: -.06em; }
+.contact-copy p { color: #e4f3fd; max-width: 65ch; }
+
+/* The flight uses the whole viewport, including on mobile. */
+#flight-deck {
+  background: #051424;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: none;
+  border-radius: 0;
+  color: white;
+  margin: 0;
+  overflow: hidden;
+}
+#windscreen { position: absolute; width: 100%; height: 100%; inset: 0; }
+.flight-top, .deck-controls { position: absolute; left: 0; right: 0; padding: 26px 5vw; }
+.flight-top { top: 0; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(#03101bd9,transparent); padding-top: max(20px,env(safe-area-inset-top)); }
+.flight-top .close { width: 44px; height: 44px; border-color: #abc6d880; background: #081726bf; }
+.flight-top h2 { font-size: clamp(28px,3.3vw,56px); letter-spacing: -.04em; margin-top: 5px; }
+.deck-caption,.deck-readout,.flight-playback { font: 12px var(--mono); color: #cde8ff; letter-spacing: .1em; }
+.deck-controls { bottom: 0; padding-top: 60px; padding-bottom: max(24px,env(safe-area-inset-bottom)); background: linear-gradient(transparent,#04111fef 33%,#04111f); }
+.deck-controls > div { max-width: 900px; margin-inline: auto; }
+.deck-readout,.flight-playback { display: flex; justify-content: space-between; gap: 14px; align-items: center; }
+.deck-readout { height: 46px; }
+.deck-readout b { color: white; font-size: 17px; }
+.deck-readout a { padding: 9px 15px; border: 1px solid #f4c898aa; border-radius: 6px; color: var(--amber); font: 600 14px var(--sans); letter-spacing: 0; }
+.deck-readout a:hover { background: #92664044; }
+.flight-playback { margin-block: 10px; }
+#flight-play { color: white; background: #11344c; border: 1px solid #8acde978; min-height: 40px; min-width: 78px; border-radius: 6px; font: 600 14px var(--sans); }
+#scrubber { flex: 1; min-width: 0; accent-color: var(--amber); cursor: pointer; height: 32px; }
+.phase-picker button { min-height: 40px; }
+@media (max-width:930px) {
+  .lab-inner { grid-template-columns: 1fr; }
+  .lab-intro p { max-width: 70ch; }
+  .header .brand small { display: none; }
+  .hero { min-height: unset; }
+  .hero .hero-description { max-width: 34ch; }
+  .hero-scene { top: 42%; }
+  .route-strip { grid-template-columns: 130px 1fr; }
+  .route-preview button { font-size: 11px; }
+  .header-inner { gap: 10px; }
+  nav { gap: 12px; font-size: 13px; }
+}
+@media (max-width:760px) {
+  .header-inner { height: auto; display: grid; gap: 8px; padding-block: 10px; }
+  nav { justify-content: space-between; gap: 4px; font-size: clamp(10px,2.6vw,13px); }
+  .nav-contact { padding: 4px; }
+  .header .brand { justify-self: start; }
+  .header .brand .mark { display: grid; width: 28px; height: 28px; font-size: 11px; }
+  .hero-inner { padding-block: 39px 22px; }
+  .hero .intro h1 { font-size: clamp(62px,15vw,94px); margin-block: 22px 15px; }
+  .hero-scene { width: 157%; right: 0; top: 115px; transform: none; }
+  .hero-scene::after { background: linear-gradient(90deg,#04142691,transparent 72%); }
+  .hero-role { margin-top: clamp(115px,calc(54vw - 37px),345px); }
+  .hero .hero-description { margin: 4px 0 20px; max-width: 43ch; }
+  .hero .eyebrow { font-size: 10px; letter-spacing: .06em; }
+  .hero .primary { padding-inline: 17px; }
+  .hero-actions { gap: 18px; }
+  .hero-research { font-size: 14px; }
+  .route-strip { grid-template-columns: 1fr; padding: 10px 0 16px; }
+  .route-title { display: flex; justify-content: space-between; align-items: center; }
+  .route-preview button,.phase-picker button { font-size: clamp(9px,2.45vw,11px); letter-spacing: .01em; }
+  .deck-readout { font-size: 10px; gap: 6px; letter-spacing: 0; }
+  .deck-readout b { display: block; font-size: 15px; }
+  .deck-readout span:last-child { text-align: right; }
+  .deck-readout a { font-size: 13px; }
+  .deck-controls { padding-inline: 4vw; }
+  .work .section-head { padding-block: 20px; }
+  #aircraft-planform { height: 90px; }
+  html { scroll-padding-top: 100px; }
+}
+@media (max-width:360px) {
+  nav a[href="#wind-tunnel"] { display: none; }
+  .hero-actions { gap: 13px; }
+  .hero .primary { padding-inline: 13px; font-size: 14px; }
+}
+@media (max-height:510px) {
+  .deck-controls { padding: 20px 4vw 4px; }
+  .flight-top { padding: 10px 4vw; }
+  .flight-playback { margin-block: 0; }
+  .deck-readout { height: 36px; }
+  .phase-picker button { min-height: 31px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .hero .intro, .hero .intro h1, .hero .hero-description, .hero .button { animation: none; }
+}

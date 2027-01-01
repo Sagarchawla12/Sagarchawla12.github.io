@@ -3,7 +3,7 @@ const colourButton = document.querySelector("#colour-motion");
 colourButton.hidden = false;
 colourButton.addEventListener("click", () => {
   const paused = document.body.toggleAttribute("data-colour-paused");
-  colourButton.textContent = paused ? "Resume colours" : "Pause colours";
+  colourButton.textContent = paused ? "Resume motion" : "Pause motion";
 });
 const projectGrid = document.querySelector("#project-grid");
 const dialog = document.querySelector("#case-study");
