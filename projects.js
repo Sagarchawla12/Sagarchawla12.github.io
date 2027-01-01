@@ -142,6 +142,70 @@ const projects = [
     result: "The study connected the strength and stiffness benefits of lightweight reinforcement to design decisions about material system, fibre placement and the type of loading a part will see."
   },
   {
+    "id": "bldg6571",
+    "category": "systems",
+    "course": "BLDG 6571 · Project Management",
+    "format": "Team coursework",
+    "title": "Construction project management for affordable housing",
+    "summary": "A delivery strategy, cost estimate, critical-path schedule and cash-flow forecast for a 110-unit residential building in Edmonton.",
+    "tags": [
+      "Construction management",
+      "RSMeans",
+      "Critical path",
+      "Cash-flow forecasting"
+    ],
+    "image": "bldg6571-cost-estimate.webp",
+    "alt": "Cost breakdown for the proposed CA$18.08 million guaranteed maximum price",
+    "question": "How could the project team plan Building 2 of the Infinity residential development after delays on Building 1?",
+    "method": "Our team used the drawings and scope to define trade packages and an 11-branch work breakdown structure. We used quantity takeoffs and RSMeans rates to estimate cost and productivity, calculated activity durations and float, and linked the resulting schedule to monthly spending and receipts.",
+    "result": "We recommended construction management with a cost-plus fixed fee and a guaranteed maximum price (GMP). The modeled schedule was 307 working days, with roofing, interior fit-out and closeout among the activities on the critical path. The cash-flow forecast identified an early working-capital need of approximately CA$2.17 million under the assumed payment terms.",
+    "metrics": [
+      [
+        "110 units",
+        "Six-storey residential building"
+      ],
+      [
+        "CA$18.08M",
+        "Proposed GMP, including contingency and excluding GST"
+      ],
+      [
+        "307 workdays",
+        "Baseline schedule, December 2026 to March 2028"
+      ],
+      [
+        "CA$2.17M",
+        "Peak modeled cash shortfall"
+      ]
+    ],
+    "detail": "The estimate covered architectural interiors and exteriors, site preparation and landscaping. The baseline assumed that structural, foundation and major mechanical, electrical and plumbing work had already been completed. The cash-flow model applied a one-month payment lag and 10% retainage up to the threshold specified in the report.",
+    "stages": [
+      [
+        "Delivery and procurement",
+        "Compared delivery methods, recommended a contract structure and outlined the bid documents and trade packages."
+      ],
+      [
+        "Scope and cost estimating",
+        "Organized the work by trade, took off quantities from the drawings and built a CA$17.22 million bid before the 5% contingency."
+      ],
+      [
+        "Schedule and construction sequencing",
+        "Linked 32 activities, calculated float and identified critical work from mobilization and roofing through fit-out, inspection and handover."
+      ],
+      [
+        "Cash flow and risk",
+        "Forecast monthly payments and expenses and identified early financing exposure, material lead times, winter conditions and trade coordination as planning priorities."
+      ]
+    ],
+    "visual": "The cost breakdown shows how the team built the proposed GMP from direct work, indirect costs, the construction manager’s fee and contingency.",
+    "figures": [
+      {
+        "label": "Cost estimate",
+        "file": "bldg6571-cost-estimate.webp",
+        "alt": "Direct costs of CA$12.14 million, indirect costs of CA$2.21 million, construction manager fee of CA$2.87 million and contingency of CA$0.86 million, for a proposed guaranteed maximum price of CA$18.08 million excluding GST."
+      }
+    ]
+  },
+  {
     id: "lca", category: "systems", course: "MECH 560 · McGill University", format: "Team project",
     title: "Turbomachinery lubrication life cycle", summary: "An environmental comparison of three lubrication layouts over a common service life.",
     tags: ["LCA", "Eco-design", "Monte Carlo"],
