@@ -17,6 +17,77 @@ const projects = [
     ]
   },
   {
+    "id": "composite-design",
+    "category": "structures",
+    "course": "MECH 530 · McGill University",
+    "format": "Individual coursework",
+    "title": "Composite laminate and sandwich structure design",
+    "summary": "From single-ply material properties to laminate stiffness, first-ply failure and lightweight structural design.",
+    "tags": [
+      "Classical laminate theory",
+      "Sandwich structures",
+      "MATLAB"
+    ],
+    "image": "composite-sandwich-section.webp",
+    "alt": "Sandwich cross-section showing mirrored composite face sheets around a honeycomb core",
+    "question": "How can ply orientation, stacking sequence and core geometry be used to meet stiffness, strength and mass targets?",
+    "method": "I carried single-ply material properties forward into classical laminate theory, recovered local stresses at ply surfaces, and compared Maximum Stress, Tsai–Wu and Hashin failure criteria. I then used the same workflow to screen candidate materials and layups against the design constraints.",
+    "result": "Tsai–Wu gave the lowest predicted first-ply failure load for the skateboard. Among the pressure-vessel winding angles evaluated, ±54° gave the best result for the T300/N5208 laminate. A coreless Kevlar laminate met its prescribed stiffness target, and a symmetric AS4/PEEK sandwich layup met the bicycle handlebar’s minimum safety factor across both modeled load cases.",
+    "metrics": [
+      [
+        "4.56 kN",
+        "Skateboard first-ply failure load, Tsai–Wu"
+      ],
+      [
+        "±54°",
+        "Selected pressure-vessel winding angle"
+      ],
+      [
+        "22.29 MPa",
+        "Predicted first-ply failure pressure for the selected vessel layup"
+      ],
+      [
+        "1.53",
+        "Minimum calculated safety factor for the handlebar"
+      ]
+    ],
+    "detail": "The selected handlebar section uses six plies on each side of a 30 mm honeycomb core. The calculated mass of the composite face sheets in the modeled section is 7.20 g. The failure criteria predict the onset of ply failure under the assumed loads.",
+    "stages": [
+      [
+        "Orthotropic ply properties",
+        "Calculated the elastic properties and stiffness of a unidirectional ply in its material axes."
+      ],
+      [
+        "Off-axis ply response",
+        "Transformed the ply properties to the laminate axes to account for fibre orientation."
+      ],
+      [
+        "Laminate in-plane response",
+        "Assembled the extensional stiffness matrix and used its inverse to relate in-plane loads to laminate strains."
+      ],
+      [
+        "Sandwich skateboard bending",
+        "Converted a central load on a simply supported sandwich model into a bending moment per unit width and evaluated the facing response."
+      ],
+      [
+        "First-ply failure",
+        "Compared Maximum Stress, Tsai–Wu and Hashin predictions at the ply surfaces to identify the governing load for the skateboard."
+      ],
+      [
+        "Design trade-offs",
+        "Screened winding angles for a pressure vessel, selected a Kevlar layup for a target stiffness, and evaluated a lightweight sandwich layup for a bicycle aero-handlebar."
+      ]
+    ],
+    "visual": "Schematic of the modeled handlebar sandwich section. The composite face sheets are mirrored about the honeycomb core.",
+    "figures": [
+      {
+        "label": "Handlebar sandwich section",
+        "file": "composite-sandwich-section.webp",
+        "alt": "Schematic cross-section labeling the upper and lower six-ply AS4/PEEK face sheets and the 30 mm honeycomb core"
+      }
+    ]
+  },
+  {
     id: "lpu-training", category: "flight", course: "BTech Final Report · Lovely Professional University",
     title: "Prediction of Store Separation Trajectory and its Visualization",
     summary: "Undergraduate research at ADE–DRDO on computational modelling and comparison with experimental data.",

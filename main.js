@@ -469,7 +469,11 @@ function openCase(project, trigger) {
     <section class="case-copy"><h3>Engineering question</h3><p>${project.question}</p>
     <h3>Approach</h3><p>${project.method}</p>
     <h3>What we found</h3><p>${project.result}</p>
-    ${project.detail ? `<h3>Technical details</h3><p>${project.detail}</p>` : ""}</section>${renderVisual(project)}`;
+    ${project.detail ? `<h3>Technical details</h3><p>${project.detail}</p>` : ""}</section>
+    ${project.stages ? `<section class="case-copy"><h3>Analysis and design workflow</h3>
+      <ol class="case-stages">${project.stages.map(([title, description]) =>
+        `<li><strong>${title}</strong><p>${description}</p></li>`).join("")}</ol></section>` : ""}
+    ${renderVisual(project)}`;
   dialog.showModal();
   dialog.scrollTop = 0;
   const figureButtons = [...caseContent.querySelectorAll("[data-figure]")];

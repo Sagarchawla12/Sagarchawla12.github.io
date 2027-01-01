@@ -115,6 +115,9 @@ body:has(dialog[open]){overflow:hidden}
 .case-copy{border-top:1px solid var(--line);margin-top:20px;padding-top:8px}
 .case-copy h3{margin-top:12px;font-size:17px}
 .case-copy p,.case-visual p{color:var(--sub);font-size:15px}
+.case-stages{display:grid;gap:12px;padding-inline-start:26px;margin:12px 0 0}
+.case-stages li{padding-inline-start:4px}
+.case-stages p{margin:3px 0 0}
 .case-visual{margin-top:22px;padding:16px;background:#e6eee7;border:1px solid var(--line);border-radius:8px}
 .case-visual h3{margin-bottom:4px}
 .figure-controls{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
